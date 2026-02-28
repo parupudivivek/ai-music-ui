@@ -1,0 +1,92 @@
+:root { 
+  --dynamic-hue: 280; 
+  --pulse-bright: 15%;
+}
+
+.ultimate-container {
+  width: 100vw; height: 100vh;
+  background: #010103; /* Deep Obsidian */
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+  font-family: 'Outfit', sans-serif;
+}
+
+.living-nebula {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(circle at 15% 15%, hsla(var(--dynamic-hue), 100%, var(--pulse-bright), 0.5), transparent 50%),
+    radial-gradient(circle at 85% 85%, hsla(calc(var(--dynamic-hue) + 60), 100%, var(--pulse-bright), 0.4), transparent 50%);
+  filter: blur(120px);
+  z-index: 1;
+}
+
+.fx-layer {
+  position: absolute; inset: 0;
+  z-index: 2; pointer-events: none;
+}
+
+.vibrating-core {
+  position: relative; z-index: 10;
+  padding: 60px 80px;
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(80px) saturate(250%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  box-shadow: 0 0 100px rgba(0,0,0,0.9);
+  text-align: center;
+  transition: transform 0.05s linear;
+}
+
+h1 {
+  color: white; font-size: 4rem; font-weight: 900;
+  margin: 10px 0 40px 0; letter-spacing: -3px;
+}
+
+h1 span {
+  background: linear-gradient(to right, hsla(var(--dynamic-hue), 100%, 70%, 1), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-text {
+  font-size: 11px; letter-spacing: 6px; 
+  color: hsla(var(--dynamic-hue), 100%, 80%, 0.6);
+}
+
+.selector {
+  margin-top: 50px; display: flex; gap: 20px; justify-content: center;
+}
+
+.selector button {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white; padding: 12px 30px; border-radius: 100px;
+  cursor: pointer; transition: 0.3s;
+}
+
+.selector button.active {
+  background: white; color: black;
+  box-shadow: 0 0 30px white;
+}
+
+.dark-player {
+  filter: invert(1) hue-rotate(180deg) brightness(1.5);
+  width: 320px; opacity: 0.8;
+}
+
+/* ... Previous CSS from previous steps ... */
+
+.mode-toggle {
+  display: flex; gap: 10px; justify-content: center; margin-top: 30px;
+}
+
+.mode-toggle button {
+  background: transparent; border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white; padding: 10px 25px; border-radius: 30px;
+  cursor: pointer; transition: 0.3s; font-size: 11px;
+}
+
+.mode-toggle button.active {
+  background: white; color: black;
+  box-shadow: 0 0 20px white;
+}
